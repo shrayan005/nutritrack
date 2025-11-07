@@ -1,25 +1,37 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import LandingPage from './components/LandingPage';
+import LoginPage from './components/LoginPage';
+import SignupPage from './components/SignupPage';
+import Dashboard from './components/Dashboard';
 import './App.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const [currentPage, setCurrentPage] = useState('landing');
+  const [userData, setUserData] = useState(null);
+
+  const navigateTo = (page, data = null) => {
+    setCurrentPage(page);
+    if (data) {
+      setUserData(data);
+    }
+  };
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'landing':
+        return <LandingPage navigateTo={navigateTo} />;
+      case 'login':
+        return <LoginPage navigateTo={navigateTo} />;
+      case 'signup':
+        return <SignupPage navigateTo={navigateTo} />;
+      case 'dashboard':
+        return <Dashboard navigateTo={navigateTo} userData={userData} />;
+      default:
+        return <LandingPage navigateTo={navigateTo} />;
+    }
+  };
+
+  return <div className="app">{renderPage()}</div>;
 }
 
 export default App;
